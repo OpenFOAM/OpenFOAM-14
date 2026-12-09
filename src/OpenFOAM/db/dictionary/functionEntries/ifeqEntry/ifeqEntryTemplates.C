@@ -2,7 +2,7 @@
   =========                 |
   \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox
    \\    /   O peration     | Website:  https://openfoam.org
-    \\  /    A nd           | Copyright (C) 2018-2025 OpenFOAM Foundation
+    \\  /    A nd           | Copyright (C) 2018-2026 OpenFOAM Foundation
      \\/     M anipulation  |
 -------------------------------------------------------------------------------
 License
@@ -49,7 +49,8 @@ bool Foam::functionEntries::ifeqEntry::evaluate
         if (t.isFunctionName() && t.functionNameToken() == ifeqEntry::typeName)
         {
             // Recurse to evaluate
-            execute(stack, contextDict, context, is);
+            const ifeqEntry ifeqe(is.lineNumber(), contextDict, is);
+            ifeqe.execute(stack, contextDict, context, is);
         }
         else if
         (
