@@ -88,7 +88,10 @@ protected:
             return volScalarField::New
             (
                 "alphaEff",
-                this->thermo().kappa()/this->thermo().Cpv() + alphat()
+                (
+                    this->thermo().kappa()
+                  + this->thermo().Cp()*alphat()
+                )/this->thermo().Cpv()
             );
         }
 
@@ -175,9 +178,10 @@ public:
         virtual tmp<scalarField> alphaEff(const label patchi) const
         {
             return
+            (
                 this->thermo().kappa().boundaryField()[patchi]
-               /this->thermo().Cpv().boundaryField()[patchi]
-             + alphat(patchi);
+              + this->thermo().Cp().boundaryField()[patchi]*alphat(patchi)
+            )/this->thermo().Cpv().boundaryField()[patchi];
         }
 
         //- Mass diffusivity
